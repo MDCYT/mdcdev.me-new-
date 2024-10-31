@@ -2,7 +2,22 @@ import { useEffect, useState } from 'react';
 import { Code, Youtube, Palette } from 'lucide-react';
 import type { DiscordUser } from '../types/discord';
 
-export default function Hero() {
+interface HeroProps {
+  t: {
+    greeting: string;
+    subtitle: string;
+    contactButton: string;
+    viewProjects: string;
+    roles: {
+      developer: string;
+      youtuber: string;
+      designer: string;
+    };
+  }
+  children?: React.ReactNode;
+}
+
+export default function Hero({ t, children }: HeroProps) {
   const [userData, setUserData] = useState<DiscordUser | null>(null);
 
   useEffect(() => {
@@ -17,10 +32,10 @@ export default function Hero() {
         <div className="flex flex-col md:flex-row items-center justify-between">
           <div className="md:w-1/2 text-white">
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Hey, I'm {userData?.globalName || 'MDC'} 👋
+              {t.greeting} {userData?.globalName || 'MDC'} 👋
             </h1>
             <p className="text-xl md:text-2xl mb-8 text-purple-200">
-              Full Stack Developer | Content Creator | UI/UX Designer
+              {t.subtitle}
             </p>
             <div className="flex flex-wrap gap-4 mb-8">
               <Skill icon={<Code size={24} />} text="Developer" />
@@ -29,10 +44,10 @@ export default function Hero() {
             </div>
             <div className="flex gap-4">
               <a href="#contact" className="bg-purple-500 hover:bg-purple-600 text-white px-8 py-3 rounded-lg font-medium transition-colors">
-                Contact Me
+                {t.contactButton}
               </a>
               <a href="#projects" className="bg-white/10 hover:bg-white/20 text-white px-8 py-3 rounded-lg font-medium transition-colors">
-                View Projects
+                {t.viewProjects}
               </a>
             </div>
           </div>
@@ -49,6 +64,11 @@ export default function Hero() {
                 </div>
               </div>
             )}
+            <div className="mt-8">
+              
+            
+            {children}
+            </div>
           </div>
         </div>
       </div>

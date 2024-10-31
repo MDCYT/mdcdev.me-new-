@@ -1,4 +1,3 @@
-import { useTheme } from './hooks/useTheme';
 import { useLanguage } from './hooks/useLanguage';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -9,15 +8,12 @@ import Footer from './components/Footer';
 import ActivityCard from './components/ActivityCard';
 
 function App() {
-  const { theme, toggleTheme } = useTheme();
   const { lang, t, toggleLanguage } = useLanguage();
 
   return (
     <div className={`min-h-screen bg-gray-50 dark:bg-purple-950 transition-colors`}>
       <Header 
         t={t.nav} 
-        theme={theme}
-        toggleTheme={toggleTheme}
         lang={lang}
         toggleLanguage={toggleLanguage}
       />

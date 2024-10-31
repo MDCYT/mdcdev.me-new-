@@ -28,7 +28,7 @@ export const en: Translations = {
     categories: {
       frontend: 'Frontend',
       backend: 'Backend',
-      design: 'Design',
+      languages: 'Languages',
     },
   },
   contact: {
@@ -38,6 +38,7 @@ export const en: Translations = {
       email: 'Email',
       phone: 'Phone',
       location: 'Location',
+      telegram: 'Telegram',
     },
     form: {
       name: 'Name',

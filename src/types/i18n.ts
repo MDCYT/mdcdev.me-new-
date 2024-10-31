@@ -26,7 +26,7 @@ export interface Translations {
     categories: {
       frontend: string;
       backend: string;
-      design: string;
+      languages: string;
     };
   };
   contact: {
@@ -36,6 +36,7 @@ export interface Translations {
       email: string;
       phone: string;
       location: string;
+      telegram: string;
     };
     form: {
       name: string;

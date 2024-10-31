@@ -1,7 +1,20 @@
-import { Menu, Github, Youtube, Linkedin } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { useState } from 'react';
+import SocialLinks from './SocialLinks';
+import LanguageToggle from './LanguageToggle';
 
-export default function Header() {
+interface HeaderProps {
+  t: {
+    about: string;
+    projects: string;
+    skills: string;
+    contact: string;
+  },
+  lang: 'en' | 'es';
+  toggleLanguage: () => void;
+}
+
+export default function Header({ t, lang, toggleLanguage }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -17,14 +30,14 @@ export default function Header() {
 
           {/* Desktop menu */}
           <div className="hidden md:flex items-center space-x-8">
-            <NavLinks />
+            <NavLinks t={t} lang={lang} toggleLanguage={toggleLanguage} />
           </div>
         </div>
 
         {/* Mobile menu */}
         {isOpen && (
           <div className="md:hidden pt-4 pb-3">
-            <NavLinks mobile />
+            <NavLinks mobile t={t} lang={lang} toggleLanguage={toggleLanguage} />
           </div>
         )}
       </nav>
@@ -32,27 +45,18 @@ export default function Header() {
   );
 }
 
-function NavLinks({ mobile = false }: { mobile?: boolean }) {
+function NavLinks({ mobile = false, t, lang, toggleLanguage }: { mobile?: boolean } & HeaderProps) {
   const baseClasses = "text-white hover:text-purple-300 transition-colors";
   const classes = mobile ? `${baseClasses} block py-2` : baseClasses;
 
   return (
     <div className={mobile ? "flex flex-col" : "flex items-center space-x-8"}>
-      <a href="#about" className={classes}>About</a>
-      <a href="#projects" className={classes}>Projects</a>
-      <a href="#skills" className={classes}>Skills</a>
-      <a href="#contact" className={classes}>Contact</a>
-      <div className={mobile ? "flex space-x-4 pt-4" : "flex space-x-4"}>
-        <a href="https://github.com/yourusername" className="text-white hover:text-purple-300">
-          <Github size={20} />
-        </a>
-        <a href="https://youtube.com/@yourchannel" className="text-white hover:text-purple-300">
-          <Youtube size={20} />
-        </a>
-        <a href="https://linkedin.com/in/yourprofile" className="text-white hover:text-purple-300">
-          <Linkedin size={20} />
-        </a>
-      </div>
+      <a href="#about" className={classes}>{t.about}</a>
+      <a href="#projects" className={classes}>{t.projects}</a>
+      <a href="#skills" className={classes}>{t.skills}</a>
+      <a href="#contact" className={classes}>{t.contact}</a>
+      <SocialLinks className={mobile ? "flex space-x-4 pt-4" : "flex space-x-4"} />
+      <LanguageToggle lang={lang} toggleLanguage={toggleLanguage} />
     </div>
   );
 }

@@ -2,7 +2,8 @@ export interface DiscordUser {
   username: string;
   globalName: string;
   avatarURL: string;
-  bannerURL: string;
+  bannerURL?: string;
+  avatarDecorationURL?: string;
   createdAt: string;
 }
 
