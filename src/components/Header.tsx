@@ -1,6 +1,5 @@
 import { Menu } from 'lucide-react';
 import { useState } from 'react';
-import SocialLinks from './SocialLinks';
 import LanguageToggle from './LanguageToggle';
 
 interface HeaderProps {
@@ -55,7 +54,6 @@ function NavLinks({ mobile = false, t, lang, toggleLanguage }: { mobile?: boolea
       <a href="#projects" className={classes}>{t.projects}</a>
       <a href="#skills" className={classes}>{t.skills}</a>
       <a href="#contact" className={classes}>{t.contact}</a>
-      <SocialLinks className={mobile ? "flex space-x-4 pt-4" : "flex space-x-4"} />
       <LanguageToggle lang={lang} toggleLanguage={toggleLanguage} />
     </div>
   );
