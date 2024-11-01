@@ -10,19 +10,34 @@ export interface DiscordUser {
 export interface LanyardData {
   discord_status: string;
   activities: Array<{
+    id: string;
     name: string;
     type: number;
     state?: string;
     details?: string;
+    application_id?: string;
+    timestamps?: {
+      start?: number;
+      end?: number;
+    };
     assets?: {
       large_image?: string;
       large_text?: string;
+      small_image?: string;
+      small_text?: string;
     };
+    created_at: number;
   }>;
   spotify?: {
-    song: string;
-    artist: string;
+    timestamps: {
+      start: number;
+      end: number;
+    };
+    album: string;
     album_art_url: string;
+    artist: string;
+    song: string;
+    track_id: string;
   };
 }
 

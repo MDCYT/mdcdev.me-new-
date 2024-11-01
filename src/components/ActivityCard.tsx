@@ -41,7 +41,7 @@ export default function ActivityCard({ t }: ActivityCardProps) {
 
   return (
     <div className=" bg-white/10 rounded-xl p-6 backdrop-blur-sm">
-      <h3 className="text-xl font-bold  text-white mb-4">{t.title}</h3>
+      <h3 className="text-xl font-bold text-white mb-4">{t.title}</h3>
       <div className="space-y-4">
         {spotify && (
           <div className="flex items-center gap-4">
@@ -49,9 +49,9 @@ export default function ActivityCard({ t }: ActivityCardProps) {
               <Music2 className="w-8 h-8 text-green-500" />
             </div>
             <div>
-              <p className="text-sm  text-purple-200">{t.listening}</p>
-              <p className="font-medium  text-white">{spotify.song}</p>
-              <p className="text-sm  text-purple-300">{spotify.artist}</p>
+              <p className="text-sm text-purple-200">{t.listening}</p>
+              <p className="font-medium text-white">{spotify.song}</p>
+              <p className="text-sm text-purple-300">{spotify.artist}</p>
             </div>
             {spotify.album_art_url && (
               <img
@@ -68,15 +68,15 @@ export default function ActivityCard({ t }: ActivityCardProps) {
               <Gamepad2 className="w-8 h-8 text-purple-500" />
             </div>
             <div>
-              <p className="text-sm  text-purple-200">{t.playing}</p>
-              <p className="font-medium  text-white">{gaming.name}</p>
+              <p className="text-sm text-purple-200">{t.playing}</p>
+              <p className="font-medium text-white">{gaming.name}</p>
               {gaming.details && (
-                <p className="text-sm  text-purple-300">{gaming.details}</p>
+                <p className="text-sm text-purple-300">{gaming.details}</p>
               )}
             </div>
             {gaming.assets?.large_image && (
               <img
-                src={gaming.assets.large_image}
+                src={`https://cdn.discordapp.com/app-assets/${gaming.application_id}/${gaming.assets.large_image}.png`}
                 alt={gaming.name}
                 className="w-16 h-16 rounded-md ml-auto"
               />
